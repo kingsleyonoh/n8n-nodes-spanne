@@ -1,0 +1,56 @@
+{
+  "name": "n8n-nodes-spanne",
+  "version": "0.1.0",
+  "description": "n8n community node for Spanne: idealo.de competitor prices, ranks, price gaps, monitors, and signed webhook triggers.",
+  "keywords": [
+    "n8n-community-node-package",
+    "spanne",
+    "idealo",
+    "competitor-pricing",
+    "ecommerce"
+  ],
+  "license": "MIT",
+  "homepage": "https://spanne.dev/docs/connect",
+  "author": {
+    "name": "Spanne",
+    "email": "hello@spanne.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingsleyonoh/n8n-nodes-spanne.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "scan": "scan-community-package .",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/SpanneApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Spanne/Spanne.node.js",
+      "dist/nodes/Spanne/SpanneTrigger.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.58.6",
+    "@n8n/scan-community-package": "0.45.0",
+    "@types/node": "26.6.6",
+    "eslint": "9.29.0",
+    "n8n-workflow": "2.50.1",
+    "typescript": "5.9.3"
+  }
+}
