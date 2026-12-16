@@ -28,7 +28,7 @@ npx tsx scripts/deploy/public-guard.ts
 
 ## Step 2 — Configure npm Trusted Publishing (OIDC)
 
-1. Sign in to [npmjs.com](https://www.npmjs.com/) as the npm user that owns the package (Kingsley decides which account; the first publish authenticates with the `NPM_TOKEN` repository secret).
+1. Sign in to [npmjs.com](https://www.npmjs.com/) as the npm user that owns the package (`klevar`). 0.1.0 was published on 2026-12-16 with a one-off token, now deleted; every later version publishes through Trusted Publishing (OIDC).
 2. For the first publish of a brand-new package name (`n8n-nodes-spanne`), either:
    - Publish `0.1.0` once via GitHub Actions with a short-lived granular npm Automation token in GitHub secret `NPM_TOKEN`, then switch to Trusted Publishing (OIDC) for `0.1.1+`; **or**
    - Register the Trusted Publisher directly on npmjs.com under package **Settings -> Publishing access -> Trusted Publisher -> GitHub Actions**:

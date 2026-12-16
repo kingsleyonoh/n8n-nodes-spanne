@@ -26,9 +26,6 @@ jobs:
       - run: npm run lint
       - run: npm run scan
 
-      # Provenance (signed on GitHub Actions) as n8n verification requires. 0.1.0 is the package's first publish, which
-      # npm Trusted Publishing can't cover yet, so it authenticates with the NPM_TOKEN secret; later versions can switch
-      # to Trusted Publishing (OIDC) and the secret can be deleted.
+      # npm Trusted Publishing (OIDC): no token. npm trusts this workflow (kingsleyonoh/n8n-nodes-spanne, publish.yml) and
+      # signs the provenance n8n verification requires. 0.1.0 was published once with a token that is now deleted.
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
