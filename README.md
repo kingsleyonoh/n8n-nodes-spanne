@@ -1,6 +1,6 @@
 # n8n-nodes-spanne
 
-This is an n8n community node for [Spanne](https://spanne.dev). It lets you read idealo.de competitor prices, ranks, and price gaps, manage scheduled monitors, run catalogue checks, and trigger n8n workflows on signed Spanne webhooks.
+This is an n8n community node for [Spanne](https://spanne.dev). It lets you read idealo competitor prices on idealo.de, .at, .fr, .it, .es and .co.uk, ranks, and price gaps, manage scheduled monitors, run catalogue checks, and trigger n8n workflows on signed Spanne webhooks.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
 

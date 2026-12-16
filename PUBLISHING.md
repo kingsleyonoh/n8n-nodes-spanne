@@ -28,11 +28,11 @@ npx tsx scripts/deploy/public-guard.ts
 
 ## Step 2 — Configure npm Trusted Publishing (OIDC)
 
-1. Once the npm account hold lifts, sign in to [npmjs.com](https://www.npmjs.com/) as Kingsley's npm user.
+1. Sign in to [npmjs.com](https://www.npmjs.com/) as the npm user that owns the package (Kingsley decides which account; the first publish authenticates with the `NPM_TOKEN` repository secret).
 2. For the first publish of a brand-new package name (`n8n-nodes-spanne`), either:
    - Publish `0.1.0` once via GitHub Actions with a short-lived granular npm Automation token in GitHub secret `NPM_TOKEN`, then switch to Trusted Publishing (OIDC) for `0.1.1+`; **or**
    - Register the Trusted Publisher directly on npmjs.com under package **Settings -> Publishing access -> Trusted Publisher -> GitHub Actions**:
-     - Organization / user: `kingsleyonoh`
+     - Organization or user (GitHub): `kingsleyonoh`
      - Repository: `n8n-nodes-spanne`
      - Workflow filename: `publish.yml`
      - Environment: *(leave blank)*
@@ -56,7 +56,7 @@ Verify on `https://www.npmjs.com/package/n8n-nodes-spanne` that:
 2. Enter:
    - **npm package name:** `n8n-nodes-spanne`
    - **Repository URL:** `https://github.com/kingsleyonoh/n8n-nodes-spanne`
-   - **Description:** Read idealo.de competitor prices, ranks, and price gaps, manage scheduled monitors, run catalogue checks, and trigger workflows on signed Spanne webhooks.
+   - **Description:** Read idealo competitor prices, ranks, and price gaps, manage scheduled monitors, run catalogue checks, and trigger workflows on signed Spanne webhooks.
    - **Categories:** Sales, Analytics
    - **Test credentials (for n8n reviewer):** mint a dedicated test API key on staging or production with a small credit balance and share it privately in the reviewer notes; revoke it after review.
 3. Confirm the automated scanner (`@n8n/scan-community-package`) and provenance check pass in the portal.

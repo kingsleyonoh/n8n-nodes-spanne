@@ -53,7 +53,7 @@ export class Spanne implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["resource"] + ": " + $parameter["operation"]}}',
-		description: 'Read idealo.de competitor prices, ranks, gaps, monitors, and catalogue runs',
+		description: 'Read idealo competitor prices, ranks, gaps, monitors, and catalogue runs',
 		defaults: {
 			name: 'Spanne',
 		},
@@ -242,7 +242,23 @@ export class Spanne implements INodeType {
 				required: true,
 				default: '',
 				placeholder: '5505557 or https://www.idealo.de/preisvergleich/OffersOfProduct/5505557.html',
-				description: 'Idealo product ID or full idealo.de product URL',
+				description: 'Idealo product ID or full idealo product URL from any of the six sites',
+				displayOptions: { show: { resource: ['product'], operation: ['getOffers'] } },
+			},
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'options',
+				default: 'de',
+				description: 'Idealo site to read. A full product URL sets it by itself; this must match it.',
+				options: [
+					{ name: 'Austria (idealo.at)', value: 'at' },
+					{ name: 'France (idealo.fr)', value: 'fr' },
+					{ name: 'Germany (idealo.de)', value: 'de' },
+					{ name: 'Italy (idealo.it)', value: 'it' },
+					{ name: 'Spain (idealo.es)', value: 'es' },
+					{ name: 'United Kingdom (idealo.co.uk, GBP)', value: 'uk' },
+				],
 				displayOptions: { show: { resource: ['product'], operation: ['getOffers'] } },
 			},
 			{
@@ -333,6 +349,22 @@ export class Spanne implements INodeType {
 				default: '',
 				placeholder: 'store_...',
 				description: 'Connected store ID (required when selecting all products, SKUs, or EANs; optional for product IDs)',
+				displayOptions: { show: { resource: ['monitor'], operation: ['create'] } },
+			},
+			{
+				displayName: 'Country',
+				name: 'monitorCountry',
+				type: 'options',
+				default: 'de',
+				description: 'Idealo site for a monitor without a store (product IDs). A connected store uses its own site.',
+				options: [
+					{ name: 'Austria (idealo.at)', value: 'at' },
+					{ name: 'France (idealo.fr)', value: 'fr' },
+					{ name: 'Germany (idealo.de)', value: 'de' },
+					{ name: 'Italy (idealo.it)', value: 'it' },
+					{ name: 'Spain (idealo.es)', value: 'es' },
+					{ name: 'United Kingdom (idealo.co.uk, GBP)', value: 'uk' },
+				],
 				displayOptions: { show: { resource: ['monitor'], operation: ['create'] } },
 			},
 			{
@@ -883,6 +915,8 @@ export class Spanne implements INodeType {
 					const rawProduct = (this.getNodeParameter('product', i) as string).trim();
 					const opts = this.getNodeParameter('productOptions', i, {}) as IDataObject;
 					const qs: IDataObject = {};
+					const country = this.getNodeParameter('country', i, 'de') as string;
+					if (country) qs.country = country;
 					if (typeof opts.depth === 'string' && opts.depth.trim() !== '') {
 						qs.depth = opts.depth.trim();
 					}
@@ -930,6 +964,7 @@ export class Spanne implements INodeType {
 
 						const body: IDataObject = { selection, intervalHours };
 						if (storeId) body.storeId = storeId;
+						else body.country = this.getNodeParameter('monitorCountry', i, 'de') as string;
 						if (typeof fields.name === 'string' && fields.name.trim() !== '') {
 							body.name = fields.name.trim();
 						}

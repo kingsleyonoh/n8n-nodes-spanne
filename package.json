@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-spanne",
   "version": "0.1.0",
-  "description": "n8n community node for Spanne: idealo.de competitor prices, ranks, price gaps, monitors, and signed webhook triggers.",
+  "description": "n8n community node for Spanne: idealo competitor prices (idealo.de, .at, .fr, .it, .es, .co.uk), ranks, price gaps, monitors, and signed webhook triggers.",
   "keywords": [
     "n8n-community-node-package",
     "spanne",
